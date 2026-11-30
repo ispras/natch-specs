@@ -32,6 +32,11 @@ psql -U postgres -c "SELECT pg_terminate_backend(pg_stat_activity.pid) FROM pg_s
 currentPassword=$(cat $SNATCH_PATH/snatch/settings.py | grep PASSWORD | grep -o -P "(?<=\: \').*(?=\'\,)")
 sudo sed -i "s/$currentPassword/$DB_PASSWORD/g" $SNATCH_PATH/snatch/settings.py
 
+# Workaround solving the issue QEMP-1069:
+# 	amqp.exceptions.InternalError: Queue.declare: (541) INTERNAL_ERROR - Feature `transient_nonexcl_queues` is deprecated.   
+# It's addressed to rabbitMQ version 5.7.0 (released on Nov 5, 2026)
+su -c "echo \"deprecated_features.permit.transient_nonexcl_queues = true\" >> /etc/rabbitmq/rabbitmq.conf"
+
 sudo $SNATCH_PATH/django.sh
 
 echo -e "\n\e[0;33mУчётные данные для прямого доступа к БД PostgreSQL:\e[0m"

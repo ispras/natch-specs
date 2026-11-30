@@ -68,6 +68,7 @@ Requires: python3-module-sortedcontainers
 Requires: python3-module-tenacity
 Requires: python3-module-termcolor
 #Requires: python3-module-textual
+Requires: python3-module-typing_extensions
 Requires: python3-module-zstandard
 Requires: python3-modules-sqlite3
 

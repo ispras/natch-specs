@@ -56,6 +56,7 @@ Requires: python3-module-jinja2
 Requires: python3-module-launchpadlib
 Requires: python3-module-lxml
 Requires: python3-module-magic
+Requires: python3-module-platformsdir
 #Requires: python3-module-progress
 Requires: python3-module-psutil
 Requires: python3-module-pycdlib

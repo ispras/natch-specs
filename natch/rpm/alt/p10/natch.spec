@@ -20,9 +20,6 @@ AutoProv: nopython3
 # AutoReq can't find these libs due to:
 # readelf: Error: no .dynamic section in the dynamic segment
 
-PreReq: python3-module-typing_extensions
-PreReq: python3-module-platformdirs
-
 Requires: glib2
 Requires: guestfs-tools
 Requires: lcov
@@ -69,6 +66,8 @@ Requires: python3-module-simple-term-menu
 Requires: python3-module-sortedcontainers
 Requires: python3-module-tenacity
 Requires: python3-module-termcolor
+#Requires: python3-module-typing_extensions
+#Requires: python3-module-platformdirs
 #Requires: python3-module-textual
 Requires: python3-module-zstandard
 Requires: python3-modules-sqlite3
@@ -133,7 +132,7 @@ ln -sf %_bindir/natch-bin/bin/natch_scripts/natch %_bindir/natch
 %{_bindir}/activate-global-python-argcomplete --user 2>/dev/null || true
 #rm -f ~/.bash_completion ~/.zshenv && %_bindir/activate-global-python-argcomplete --user && eval "$(/usr/bin/register-python-argcomplete natch)"
 
-pip3 install --upgrade --ignore-installed --no-deps textual textual-autocomplete~=4.0.6
+pip3 install --upgrade --ignore-installed --no-deps textual textual-autocomplete~=4.0.6 typing_extensions platformdirs
 
 echo -e "\e[1;32mNatch VERSIONPLACEHOLDER был установлен.\e[0m"
 echo -e "\033[32mЧтобы начать использование ИСП РАН Natch введите \e[0m\e[1;32mnatch\e[0m\033[32m в вашей командной строке.\e[0m"

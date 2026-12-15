@@ -35,7 +35,7 @@ sudo sed -i "s/$currentPassword/$DB_PASSWORD/g" $SNATCH_PATH/snatch/settings.py
 # Workaround solving the issue QEMP-1069:
 # 	amqp.exceptions.InternalError: Queue.declare: (541) INTERNAL_ERROR - Feature `transient_nonexcl_queues` is deprecated.   
 # It's addressed to rabbitMQ version 5.7.0 (released on Nov 5, 2026)
-su -c "echo \"deprecated_features.permit.transient_nonexcl_queues = true\" >> /etc/rabbitmq/rabbitmq.conf"
+echo "deprecated_features.permit.transient_nonexcl_queues = true" | sudo tee -a /etc/rabbitmq/rabbitmq.conf
 
 sudo $SNATCH_PATH/django.sh
 

@@ -20,6 +20,8 @@ AutoProv: nopython3
 # AutoReq can't find these libs due to:
 # readelf: Error: no .dynamic section in the dynamic segment
 
+PreReq: python3-module-typing_extensions
+PreReq: python3-module-platformdirs
 
 Requires: glib2
 Requires: guestfs-tools
@@ -56,7 +58,6 @@ Requires: python3-module-jinja2
 Requires: python3-module-launchpadlib
 Requires: python3-module-lxml
 Requires: python3-module-magic
-Requires: python3-module-platformdirs
 #Requires: python3-module-progress
 Requires: python3-module-psutil
 Requires: python3-module-pycdlib
@@ -69,7 +70,6 @@ Requires: python3-module-sortedcontainers
 Requires: python3-module-tenacity
 Requires: python3-module-termcolor
 #Requires: python3-module-textual
-Requires: python3-module-typing_extensions
 Requires: python3-module-zstandard
 Requires: python3-modules-sqlite3
 

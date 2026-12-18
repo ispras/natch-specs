@@ -59,7 +59,7 @@ Requires: python3-module-magic
 Requires: python3-module-psutil
 Requires: python3-module-pycdlib
 Requires: python3-module-requests
-Requires: python3-module-rich
+#Requires: python3-module-rich
 Requires: python3-module-rpmfile
 Requires: python3-module-setuptools
 Requires: python3-module-simple-term-menu
@@ -132,7 +132,7 @@ ln -sf %_bindir/natch-bin/bin/natch_scripts/natch %_bindir/natch
 %{_bindir}/activate-global-python-argcomplete --user 2>/dev/null || true
 #rm -f ~/.bash_completion ~/.zshenv && %_bindir/activate-global-python-argcomplete --user && eval "$(/usr/bin/register-python-argcomplete natch)"
 
-pip3 install --upgrade --ignore-installed --no-deps textual textual-autocomplete~=4.0.6 # typing_extensions platformdirs
+pip3 install --upgrade --ignore-installed --no-deps textual textual-autocomplete~=4.0.6 mdit-py-plugins pygments~=2.21.0 typing_extensions~=4.16.0 platformdirs~=4.16.0 rich~=15.0.0
 
 echo -e "\e[1;32mNatch VERSIONPLACEHOLDER был установлен.\e[0m"
 echo -e "\033[32mЧтобы начать использование ИСП РАН Natch введите \e[0m\e[1;32mnatch\e[0m\033[32m в вашей командной строке.\e[0m"
